@@ -1,0 +1,1 @@
+/Users/amitshukla/amit-custom-theme/AGENTS.md

@@ -1,0 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "custom-hero",
+      "settings": {
+        "heading": "Discover Our Collection",
+        "description": "Explore our latest collection and find something you love.",
+        "background_image": "shopify://shop_images/theme_cover_image.jpg",
+        "button_text": "Shop Now",
+        "button_link": "shopify://collections/all",
+        "content_alignment": "left"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured Collection",
+        "description": "Explore our most popular products.",
+        "collection": "automated-collection",
+        "products_to_show": 8,
+        "show_vendor": false,
+        "show_view_all": true
+      }
+    },
+    "featured-product": {
+      "type": "featured-product",
+      "settings": {
+        "product": "the-3p-fulfilled-snowboard",
+        "eyebrow": "PRODUCT SPOTLIGHT",
+        "button_text": "Shop Now",
+        "show_vendor": false,
+        "show_description": true
+      }
+    },
+    "promo-banner": {
+      "type": "promo-banner",
+      "settings": {
+        "background_image": "shopify://shop_images/theme_cover_image.jpg",
+        "heading": "Discover Something New",
+        "description": "Explore our latest products and find something you'll love.",
+        "button_text": "Explore Now",
+        "button_link": "shopify://collections/all",
+        "content_alignment": "center",
+        "banner_height": 450,
+        "overlay_opacity": 40
+      }
+    },
+    "newsletter": {
+  "type": "newsletter",
+  "settings": {
+    "heading": "Subscribe to Our Newsletter",
+    "description": "Get updates about our latest products, offers and news.",
+    "button_text": "Subscribe",
+    "success_message": "Thank you for subscribing!"
+  }
+}
+  },
+  "order": [
+    "main",
+    "featured-collection",
+    "featured-product",
+    "promo-banner",
+    "newsletter"
+  ]
+}

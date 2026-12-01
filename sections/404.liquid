@@ -1,0 +1,150 @@
+
+<section class="error-page">
+
+  <div class="error-page__container">
+
+    <span class="error-page__code">404</span>
+
+    <h1>{{ section.settings.heading | escape }}</h1>
+
+    <p>{{ section.settings.description | escape }}</p>
+
+    <div class="error-page__actions">
+
+      <a href="{{ routes.root_url }}" class="error-page__button">
+        {{ section.settings.button_text | escape }}
+      </a>
+
+      <a href="{{ routes.all_products_collection_url }}" class="error-page__link">
+        Continue Shopping →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% stylesheet %}
+
+.error-page {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 20px;
+  background: #f8f8f8;
+  text-align: center;
+}
+
+.error-page__container {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.error-page__code {
+  display: block;
+  font-size: clamp(90px, 18vw, 170px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -8px;
+  color: #111111;
+}
+
+.error-page h1 {
+  font-size: 32px;
+  color: #111111;
+  margin: 25px 0 12px;
+}
+
+.error-page p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #777777;
+  margin: 0 0 30px;
+}
+
+.error-page__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.error-page__button {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.error-page__button:hover {
+  background: #444444;
+}
+
+.error-page__link {
+  color: #111111;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 749px) {
+
+  .error-page {
+    min-height: 55vh;
+    padding: 50px 20px;
+  }
+
+  .error-page h1 {
+    font-size: 25px;
+  }
+
+  .error-page p {
+    font-size: 14px;
+  }
+
+  .error-page__actions {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "404 Error page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Page Not Found"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Sorry, the page you're looking for doesn't exist or may have been moved."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Back to Homepage"
+    }
+  ],
+  "presets": [
+    {
+      "name": "404 Error page"
+    }
+  ]
+}
+{% endschema %}

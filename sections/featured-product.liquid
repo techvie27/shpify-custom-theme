@@ -1,0 +1,232 @@
+
+<section class="featured-product-showcase">
+  <div class="featured-product-showcase__container">
+
+    {% assign featured_product = section.settings.product %}
+
+    {% if featured_product != blank %}
+
+      <div class="featured-product-showcase__layout">
+
+        <!-- Product image -->
+        <div class="featured-product-showcase__image">
+          <a href="{{ featured_product.url }}">
+            {% if featured_product.featured_image %}
+              {{
+                featured_product.featured_image
+                | image_url: width: 1200
+                | image_tag:
+                  loading: 'lazy',
+                  alt: featured_product.featured_image.alt
+              }}
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag }}
+            {% endif %}
+          </a>
+        </div>
+
+        <!-- Product information -->
+        <div class="featured-product-showcase__content">
+
+          {% if section.settings.eyebrow != blank %}
+            <p class="featured-product-showcase__eyebrow">
+              {{ section.settings.eyebrow | escape }}
+            </p>
+          {% endif %}
+
+          <h2>{{ featured_product.title | escape }}</h2>
+
+          {% if section.settings.show_vendor %}
+            <p class="featured-product-showcase__vendor">
+              {{ featured_product.vendor | escape }}
+            </p>
+          {% endif %}
+
+          <div class="featured-product-showcase__price">
+            <span>{{ featured_product.price | money }}</span>
+
+            {% if featured_product.compare_at_price > featured_product.price %}
+              <s>{{ featured_product.compare_at_price | money }}</s>
+            {% endif %}
+          </div>
+
+          {% if section.settings.show_description %}
+            <div class="featured-product-showcase__description">
+              {{ featured_product.description | strip_html | truncatewords: 35 }}
+            </div>
+          {% endif %}
+
+          <a
+            href="{{ featured_product.url }}"
+            class="featured-product-showcase__button"
+          >
+            {{ section.settings.button_text | escape }}
+          </a>
+
+        </div>
+
+      </div>
+
+    {% else %}
+
+      <p>Please select a product in the section settings.</p>
+
+    {% endif %}
+
+  </div>
+</section>
+
+{% stylesheet %}
+
+.featured-product-showcase {
+  padding: 80px 30px;
+  background: #f7f7f7;
+}
+
+.featured-product-showcase__container {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.featured-product-showcase__layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.featured-product-showcase__image {
+  overflow: hidden;
+  background: #eeeeee;
+}
+
+.featured-product-showcase__image img,
+.featured-product-showcase__image svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.featured-product-showcase__content {
+  max-width: 500px;
+}
+
+.featured-product-showcase__eyebrow {
+  color: #888888;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.featured-product-showcase__content h2 {
+  font-size: 38px;
+  line-height: 1.2;
+  margin: 0 0 15px;
+  color: #111111;
+}
+
+.featured-product-showcase__vendor {
+  color: #777777;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.featured-product-showcase__price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 20px 0;
+}
+
+.featured-product-showcase__price s {
+  color: #999999;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.featured-product-showcase__description {
+  color: #666666;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.featured-product-showcase__button {
+  display: inline-block;
+  padding: 15px 32px;
+  background: #111111;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.featured-product-showcase__button:hover {
+  background: #444444;
+}
+
+@media screen and (max-width: 749px) {
+
+  .featured-product-showcase {
+    padding: 45px 18px;
+  }
+
+  .featured-product-showcase__layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .featured-product-showcase__content h2 {
+    font-size: 28px;
+  }
+
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Featured product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Select product"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "PRODUCT SPOTLIGHT"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured product"
+    }
+  ]
+}
+{% endschema %}

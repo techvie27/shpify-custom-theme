@@ -1,0 +1,3 @@
+[environments.upload_test]
+store = "amit-store-unoyr67l.myshopify.com"
+theme = "191198167350"

@@ -1,0 +1,136 @@
+
+<div id="cart-container">
+
+  {% if cart.empty? %}
+
+    <p>Your cart is empty.</p>
+
+  {% else %}
+
+    <h2>Your Shopping Cart</h2>
+
+    {% for item in cart.items %}
+
+      <div
+        class="cart-item"
+        data-cart-item-key="{{ item.key }}"
+      >
+
+        <h3>
+          <a href="{{ item.url }}">
+            {{ item.product.title | escape }}
+          </a>
+        </h3>
+
+        {% if item.image %}
+          {{
+            item.image
+            | image_url: width: 150
+            | image_tag: loading: 'lazy'
+          }}
+        {% endif %}
+
+        <p>{{ item.variant.title }}</p>
+
+        <p>
+          Price: {{ item.final_price | money }}
+        </p>
+
+        <p>
+          Quantity:
+          <span class="cart-item-quantity">
+            {{ item.quantity }}
+          </span>
+        </p>
+
+        <p>
+          Subtotal:
+          <span class="cart-item-subtotal">
+            {{ item.final_line_price | money }}
+          </span>
+        </p>
+
+        {% for property in item.properties %}
+          {% unless property.last == blank %}
+            <p>
+              {{ property.first }}: {{ property.last }}
+            </p>
+          {% endunless %}
+        {% endfor %}
+
+        <form
+          action="{{ routes.cart_change_url }}"
+          method="post"
+          class="ajax-cart-update"
+        >
+
+          <input
+            type="hidden"
+            name="id"
+            value="{{ item.key }}"
+          >
+
+          <label for="quantity-{{ forloop.index }}">
+            Update quantity:
+          </label>
+
+          <input
+            type="number"
+            id="quantity-{{ forloop.index }}"
+            name="quantity"
+            value="{{ item.quantity }}"
+            min="0"
+          >
+
+          <button type="submit">Update</button>
+
+        </form>
+
+        <a
+          href="{{ item.url_to_remove }}"
+          class="ajax-cart-remove"
+          data-cart-item-key="{{ item.key }}"
+        >
+          Remove
+        </a>
+
+      </div>
+
+    {% endfor %}
+
+    <h3>
+      Cart Total:
+      <span id="cart-total">{{ cart.total_price | money }}</span>
+    </h3>
+
+    <form action="{{ routes.cart_url }}" method="post">
+
+      <label for="cart-note">Order note:</label>
+
+      <textarea
+        id="cart-note"
+        name="note"
+        placeholder="Add delivery instructions..."
+      >{{ cart.note }}</textarea>
+
+      <button type="submit" name="update">
+        Save Note
+      </button>
+
+    </form>
+
+  {% endif %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Custom Cart",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Custom Cart"
+    }
+  ]
+}
+{% endschema %}

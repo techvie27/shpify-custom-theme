@@ -1,0 +1,170 @@
+
+<footer class="site-footer">
+
+  <div class="site-footer__inner">
+
+    <!-- Store information -->
+    <div class="site-footer__brand">
+      <a href="{{ routes.root_url }}" class="site-footer__logo">
+        {{ shop.name | escape }}
+      </a>
+
+      <p>
+        Discover products you'll love. Quality, style and a better shopping experience.
+      </p>
+    </div>
+
+    <!-- Footer navigation -->
+    <div class="site-footer__navigation">
+      <h3>Quick Links</h3>
+
+      <nav aria-label="Footer navigation">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">
+            {{ link.title | escape }}
+          </a>
+        {% endfor %}
+      </nav>
+    </div>
+
+    <!-- Payment methods -->
+    {% if section.settings.show_payment_icons %}
+      <div class="site-footer__payments">
+        <h3>We Accept</h3>
+
+        <div class="site-footer__payment-icons">
+          {% for type in shop.enabled_payment_types %}
+            {{ type | payment_type_svg_tag }}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+
+  <!-- Copyright -->
+  <div class="site-footer__bottom">
+    <p>
+      &copy; {{ 'now' | date: '%Y' }}
+      {{ shop.name | escape }}. All rights reserved.
+    </p>
+  </div>
+
+</footer>
+
+{% stylesheet %}
+
+.site-footer {
+  background: #111111;
+  color: #ffffff;
+}
+
+.site-footer__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 55px 30px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 50px;
+}
+
+.site-footer__logo {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.site-footer__brand p {
+  max-width: 350px;
+  color: #bdbdbd;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.site-footer h3 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.site-footer__navigation nav {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.site-footer__navigation a {
+  color: #bdbdbd;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.site-footer__navigation a:hover {
+  color: #ffffff;
+}
+
+.site-footer__payment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-footer__payment-icons svg {
+  width: 38px;
+  height: auto;
+}
+
+.site-footer__bottom {
+  border-top: 1px solid #333333;
+  padding: 20px 30px;
+  text-align: center;
+}
+
+.site-footer__bottom p {
+  margin: 0;
+  color: #bdbdbd;
+  font-size: 13px;
+}
+
+@media screen and (max-width: 749px) {
+
+  .site-footer {
+    margin-top: 45px;
+  }
+
+  .site-footer__inner {
+    padding: 40px 22px;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .site-footer__bottom {
+    padding: 18px 15px;
+  }
+
+}
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:labels.show_payment_icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

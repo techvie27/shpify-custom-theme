@@ -1,0 +1,148 @@
+<div class="product-information">
+
+  {% if product != blank %}
+
+    {% assign selected_variant = product.selected_or_first_available_variant %}
+    {% assign product_image = selected_variant.featured_image | default: product.featured_image %}
+
+    <div class="product-information__layout">
+
+      <!-- Product image -->
+      <div class="product-information__gallery">
+
+        {% if product_image %}
+          <div class="product-information__image-wrapper">
+            {{
+              product_image
+              | image_url: width: 1000
+              | image_tag:
+                id: 'variant-image',
+                alt: product_image.alt,
+                loading: 'lazy'
+            }}
+          </div>
+        {% endif %}
+
+      </div>
+
+      <!-- Product details -->
+      <div class="product-information__details">
+
+        <p class="product-information__vendor">
+          {{ product.vendor | escape }}
+        </p>
+
+        <h1>{{ product.title | escape }}</h1>
+
+        <div class="product-information__price">
+          <span id="variant-price">
+            {{ selected_variant.price | money }}
+          </span>
+
+          <span id="variant-compare-price">
+            {% if selected_variant.compare_at_price > selected_variant.price %}
+              <s>{{ selected_variant.compare_at_price | money }}</s>
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="product-information__description">
+          {{ product.description }}
+        </div>
+
+        {% form 'product', product, id: 'ajax-product-form' %}
+
+          {% if product.variants.size > 1 %}
+
+            <div class="product-information__field">
+              <label for="variant-select">Select Variant</label>
+
+              <select id="variant-select" name="id">
+
+                {% for variant in product.variants %}
+
+                  <option
+                    value="{{ variant.id }}"
+                    data-price="{{ variant.price | money | escape }}"
+                    data-compare-price="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"
+                    data-image="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1000 }}{% endif %}"
+                    data-available="{{ variant.available }}"
+                    {% if variant.id == selected_variant.id %}selected{% endif %}
+                  >
+                    {{ variant.title }}
+                    {% unless variant.available %} - Sold Out{% endunless %}
+                  </option>
+
+                {% endfor %}
+
+              </select>
+            </div>
+
+          {% else %}
+
+            <input type="hidden" name="id" value="{{ selected_variant.id }}">
+
+          {% endif %}
+
+          <div class="product-information__field">
+            <label for="product-quantity">Quantity</label>
+
+            <input
+              type="number"
+              id="product-quantity"
+              name="quantity"
+              value="1"
+              min="1"
+            >
+          </div>
+
+          <div class="product-information__field">
+            <label for="custom-name">Name for printing</label>
+
+            <input
+              type="text"
+              id="custom-name"
+              name="properties[Name for printing]"
+              placeholder="Enter a name"
+            >
+          </div>
+
+          <button
+            type="submit"
+            id="add-to-cart-button"
+            {% unless selected_variant.available %}disabled{% endunless %}
+          >
+            {% if selected_variant.available %}
+              Add to Cart
+            {% else %}
+              Sold Out
+            {% endif %}
+          </button>
+
+        {% endform %}
+
+        <p id="cart-message" role="status"></p>
+
+      </div>
+
+    </div>
+
+  {% else %}
+
+    <p>Please open this section on a product page.</p>
+
+  {% endif %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product information"
+    }
+  ]
+}
+{% endschema %}
